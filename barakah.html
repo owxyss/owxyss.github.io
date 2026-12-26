@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barakah: household finance for Muslim couples</title>
+<meta name="description" content="A full-stack web and mobile app for shared budgets, Nafaqa and Zakat, built with Next.js, React Native and PostgreSQL.">
+<link rel="canonical" href="https://oways.me/barakah.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://oways.me/barakah.html">
+<meta property="og:title" content="Barakah: household finance for Muslim couples">
+<meta property="og:description" content="A full-stack web and mobile app for shared budgets, Nafaqa and Zakat, built with Next.js, React Native and PostgreSQL.">
+<meta property="og:image" content="https://oways.me/assets/barakah/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbfcfc">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#problem">Skip to case study</a>
+
+<header class="nav">
+  <a class="home" href="./">Oways Ahmed</a>
+  <nav aria-label="Main">
+    <a href="./#work">Work</a><a href="./#about">About</a><a href="./#contact">Contact</a>
+  </nav>
+  <button id="theme" type="button" aria-label="Switch to dark mode">
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+  </button>
+</header>
+
+<main id="top">
+<section class="case-top">
+  <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="M12 .69 23.31 12 12 23.31.69 12z"/></svg>
+  <h1>Barakah</h1>
+  <p class="lead">Household finance for Muslim couples, on web and mobile. The name is Arabic for “blessing”.</p>
+  <p class="links"><a class="btn gold" href="https://barakah-app-beta.vercel.app">Private beta</a><span class="private">Private repository</span></p>
+  <dl class="facts">
+    <div><dt>Dates</dt><dd>October 2026 to present</dd></div>
+    <div><dt>Status</dt><dd>Web app live in private beta. Mobile app in development.</dd></div>
+    <div><dt>My role</dt><dd>Product owner and developer, building with an AI coding agent</dd></div>
+    <div><dt>Type</dt><dd>Personal project</dd></div>
+  </dl>
+</section>
+
+<div class="case">
+  <figure class="shot wide"><a href="assets/barakah/dashboard.webp"><img src="assets/barakah/dashboard.webp" width="2000" height="1500" alt="Barakah dashboard on a dark navy background, showing a sample household’s budget with gold accents."></a><figcaption>Web dashboard. Sample data.</figcaption></figure>
+
+  <section id="problem">
+    <h2>The problem</h2>
+    <div>
+      <p>Most budgeting apps assume one person, or a couple who pool everything. Many Muslim households work differently.</p>
+      <ul>
+        <li>A husband has a duty to provide for the household, called <b>Nafaqa</b>. Anything his wife contributes is voluntary, and her wealth is her own.</li>
+        <li><b>Zakat</b>, the yearly charity on wealth, is worked out per person, not per couple.</li>
+        <li><b>Mahr</b>, the marriage gift owed to the wife, is often agreed and then left untracked.</li>
+      </ul>
+      <p>A normal shared budget has no place for these ideas, so I built Barakah around them.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>The solution</h2>
+    <div>
+      <p>One shared household, two private people. Spouses see the same budget, spending and contributions. Each person sees only their own assets.</p>
+      <div class="flow" role="img" aria-label="The Next.js web app and the Expo mobile app both use one shared API, which reads from a PostgreSQL database">
+        <div class="two"><div class="node">Web app<small>Next.js</small></div><div class="node">Mobile app<small>Expo</small></div></div>
+        <div class="node key">Shared API and rules<small>Sign-in, privacy, money math</small></div>
+        <div class="node">PostgreSQL<small>Neon</small></div>
+      </div>
+      <p>The web and mobile apps use the same API, so the rules and the numbers match on both.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Features</h2>
+    <div>
+      <h3>Live now on the web</h3>
+      <dl class="list">
+        <dt>Monthly budget</dt><dd>Spending targets, purchases and refunds, and what is left to spend. Ended months can be closed permanently, which saves a snapshot that later edits cannot change.</dd>
+        <dt>Nafaqa split</dt><dd>How much of the month was funded by the husband’s Nafaqa, how much by voluntary contributions, and how much is still unfunded.</dd>
+        <dt>Zakat calculator</dt><dd>Checks entered wealth against the gold or silver Nisab, with Hijri dates for the Hawl. Zakat figures are estimates, not a fatwa.</dd>
+        <dt>Purchase Coach</dt><dd>Type a planned purchase and get a rule-based check against interest (Riba), the Hajj fund, the household budget and moderation.</dd>
+        <dt>Household invites</dt><dd>Private links to invite a spouse.</dd>
+        <dt>Accounts</dt><dd>Email and password, usernames, Google sign-in, and a settings page that lists signed-in devices and can sign them out.</dd>
+      </dl>
+      <h3>In progress</h3>
+      <dl class="list">
+        <dt>Mobile app</dt><dd>Dashboard, Budget, Zakat and Coach tabs run on a real iPhone in testing. It is not in an app store.</dd>
+        <dt>Wealth tracking</dt><dd>Assets, debts, and gold and silver valued by weight, purity and price. The API is built and tested. The screens are next.</dd>
+        <dt>Mahr and savings goals</dt><dd>The dashboard can show Mahr progress, but adding and editing Mahr and savings goals is not built yet.</dd>
+      </dl>
+      <h3>Planned</h3>
+      <ul>
+        <li>Zakat worked out from saved assets, with a history of past years</li>
+        <li>Hajj, Umrah and debt-free savings goals</li>
+        <li>Daily gold and silver prices</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="shots">
+    <figure class="shot"><a href="assets/barakah/budget.webp"><img src="assets/barakah/budget.webp" width="2000" height="1500" alt="Budget page showing $672.10 left to spend in December, with funding split into 86% Nafaqa, 9% voluntary and 5% not yet funded." loading="lazy"></a><figcaption>Monthly budget with the Nafaqa split. Sample data.</figcaption></figure>
+    <figure class="shot"><a href="assets/barakah/zakat.webp"><img src="assets/barakah/zakat.webp" width="2000" height="1500" alt="Zakat calculator showing $548.75 due on $21,950 of wealth, using the silver Nisab." loading="lazy"></a><figcaption>Zakat calculator. Sample data. Zakat figures are estimates, not a fatwa.</figcaption></figure>
+    <figure class="shot"><a href="assets/barakah/coach.webp"><img src="assets/barakah/coach.webp" width="2000" height="1500" alt="Purchase Coach answering “Finance a $40,000 car” with concerns about interest, the Hajj fund and the household budget." loading="lazy"></a><figcaption>Purchase Coach checking a financed car. Sample data.</figcaption></figure>
+    <div class="phones">
+      <figure class="shot phone"><a href="assets/barakah/phone-dashboard.webp"><img src="assets/barakah/phone-dashboard.webp" width="924" height="2000" alt="Mobile dashboard showing the Nafaqa split for a sample household." loading="lazy"></a><figcaption>Mobile dashboard, in development. Sample data.</figcaption></figure>
+      <figure class="shot phone"><a href="assets/barakah/phone-budget.webp"><img src="assets/barakah/phone-budget.webp" width="924" height="2000" alt="Mobile budget tab showing what is left to spend and how the month is funded." loading="lazy"></a><figcaption>Mobile budget, in development. Sample data.</figcaption></figure>
+    </div>
+  </div>
+
+  <section>
+    <h2>What I had to solve</h2>
+    <div class="solve">
+      <h3>Sharing a budget without sharing everything</h3>
+      <p>Spouses need one budget, but personal wealth must stay private. The server enforces that, so hiding data never depends on the screen. Asking for another person’s asset returns “not found”, which does not even confirm that it exists.</p>
+      <h3>Getting money exactly right</h3>
+      <p>Ordinary JavaScript decimals cause small rounding errors, which is not acceptable for money or Zakat. The calculations use exact integer math. I also wrote out worked examples that can be checked by hand, and automated checks confirm that the code matches them to the cent.</p>
+      <h3>Percentages that add up to 100</h3>
+      <p>Rounding three shares separately can give 98% or 101%. Instead, each share is rounded down, then the missing points go to the shares with the largest remainders. One worked example comes out as 89% Nafaqa, 6% voluntary and 5% not yet funded.</p>
+      <h3>A test environment pointed at the wrong database</h3>
+      <p>A wrong setting made a preview deployment use the live database. I corrected it, removed the one test account it had created, and added a guard: a preview now fails to build unless it uses the development database. I learned not to rely on remembering a safety rule. Make the system enforce it.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>My role and results</h2>
+    <div>
+      <p>I came up with the product, set the requirements and privacy rules, and made the design and religious-finance decisions. I approved each database change and tested releases on the web and on my phone. I directed an AI coding agent, Claude Code, for planning, implementation and review.</p>
+      <ul>
+        <li>1 shared API behind 2 apps, web and mobile</li>
+        <li>500+ automated checks covering sign-in, privacy and money calculations</li>
+        <li>Deployed to production, with 3 staged database releases</li>
+      </ul>
+      <p>Next, I would finish the wealth screens, release the mobile app, and have a qualified scholar review the Zakat rules.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Built with</h2>
+    <dl class="list">
+      <dt>Web</dt><dd>Next.js 16, React 19, TypeScript, Tailwind CSS v4, shadcn/ui, Motion</dd>
+      <dt>Mobile</dt><dd>React Native, Expo, Expo Router, NativeWind</dd>
+      <dt>API</dt><dd>Next.js route handlers, Zod validation</dd>
+      <dt>Database</dt><dd>PostgreSQL on Neon, Prisma</dd>
+      <dt>Sign-in</dt><dd>Better Auth (self-hosted), Google sign-in</dd>
+      <dt>Hosting</dt><dd>Vercel, with a preview deployment for each feature branch</dd>
+      <dt>AI tooling</dt><dd>Claude Code</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Terms</h2>
+    <dl class="list">
+      <dt>Nafaqa</dt><dd>A husband’s duty to provide for his household</dd>
+      <dt>Zakat</dt><dd>Yearly charity due on wealth above a minimum</dd>
+      <dt>Nisab</dt><dd>That minimum, based on gold or silver</dd>
+      <dt>Hawl</dt><dd>The one lunar year that wealth is held before Zakat is due</dd>
+      <dt>Mahr</dt><dd>A gift owed by the husband to the wife as part of marriage</dd>
+      <dt>Riba</dt><dd>Interest, which Islam prohibits</dd>
+    </dl>
+  </section>
+</div>
+
+<section class="contact slim">
+  <footer><span>Oways Ahmed, Guelph, Ontario</span><a href="./#work">All work</a><a href="https://github.com/owxyss">GitHub</a><a href="#top">Back to top</a></footer>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
